@@ -1,9 +1,11 @@
+// Tiny Baker Giant Loaf: emit the bundled 1024x1024 scene as entry.png.
 import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
+const scriptDir = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const entryPath = join(outDir, "entry.png");
 mkdirSync(outDir, { recursive: true });
-copyFileSync(join(here, "scene.jpg"), join(outDir, "entry.png"));
-console.log("entry written");
+copyFileSync(join(scriptDir, "scene.jpg"), entryPath);
+console.log(`entry written: ${entryPath}`);
